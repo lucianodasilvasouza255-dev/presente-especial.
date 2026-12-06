@@ -1,0 +1,517 @@
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 45px 16px;
+
+    overflow-x: hidden;
+
+    background: #050505;
+
+    color: #ffffff;
+
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =========================================
+   2. PAPEL DE PAREDE
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background-image: url("fundo-romantico.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+
+    transform: scale(1.02);
+}
+
+
+/* =========================================
+   3. CAMADA ESCURA DO FUNDO
+========================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.48);
+
+    z-index: 0;
+
+    transition: background 1.5s ease;
+}
+
+
+/* Escurecimento quando a carta aparece */
+
+body.letter-open::after {
+    background: rgba(0, 0, 0, 0.82);
+}
+
+
+/* =========================================
+   4. CONTAINER PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 680px;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   5. SUBTÍTULO
+========================================= */
+
+.subtitle {
+    color: #ff526b;
+
+    font-size: 1.2rem;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 8px #ff1744,
+        0 0 15px #ff1744;
+}
+
+
+/* =========================================
+   6. BOTÃO DO CORAÇÃO
+========================================= */
+
+.heart-button {
+    position: relative;
+
+    display: block;
+
+    width: min(85vw, 350px);
+
+    margin: 15px auto 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   7. CORAÇÃO SVG
+========================================= */
+
+.heart-svg {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+
+    filter:
+        drop-shadow(0 0 8px #ff1744)
+        drop-shadow(0 0 22px #e60036);
+
+    transform-origin: center;
+
+    transition: filter 0.5s ease;
+}
+
+
+/* =========================================
+   8. PALAVRAS DENTRO DO CORAÇÃO
+========================================= */
+
+.word {
+    font-family: Georgia, serif;
+
+    font-weight: bold;
+
+    fill: #ff3155;
+
+    font-size: 13px;
+
+    filter:
+        drop-shadow(0 0 3px #ff1744);
+}
+
+
+/* =========================================
+   9. TEXTO DE INSTRUÇÃO
+========================================= */
+
+.click-hint {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #ff8295;
+
+    font-size: 0.95rem;
+
+    text-shadow:
+        0 0 10px #ff1744;
+
+    animation: pulse 1.5s infinite;
+}
+
+
+/* =========================================
+   10. PAINEL DA CARTA
+========================================= */
+
+.message {
+    width: 100%;
+
+    max-width: 570px;
+
+    margin: 20px auto 0;
+
+    padding: 30px 25px;
+
+    background: rgba(12, 5, 7, 0.88);
+
+    border: 1px solid rgba(255, 49, 85, 0.55);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 55, 0.20),
+        0 0 35px rgba(255, 0, 55, 0.12);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    opacity: 0;
+
+    transform: translateY(25px);
+
+    pointer-events: none;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   11. DECORAÇÕES DA CARTA
+========================================= */
+
+.message-decoration {
+    color: #ff3155;
+
+    font-size: 2.2rem;
+
+    text-shadow:
+        0 0 10px #ff1744,
+        0 0 20px #ff1744;
+
+    margin-bottom: 20px;
+}
+
+.bottom-decoration {
+    margin-top: 25px;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   12. TEXTO DA MENSAGEM
+========================================= */
+
+.love-quote {
+    color: #f5e9eb;
+
+    font-size: clamp(1.05rem, 3.8vw, 1.25rem);
+
+    line-height: 1.9;
+
+    font-style: italic;
+
+    white-space: pre-line;
+}
+
+
+/* =========================================
+   13. ASSINATURA
+========================================= */
+
+.signature {
+    color: #ff526b;
+
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+
+    font-weight: bold;
+
+    line-height: 1.7;
+
+    margin-top: 25px;
+
+    text-shadow:
+        0 0 10px #ff1744;
+}
+
+
+/* =========================================
+   14. ENCERRAMENTO DA CARTA
+========================================= */
+
+.closing {
+    color: #e7c4ca;
+
+    font-size: 1rem;
+
+    font-style: italic;
+}
+
+
+/* =========================================
+   15. RODAPÉ
+========================================= */
+
+.footer {
+    color: #d6a0aa;
+
+    font-size: 0.9rem;
+
+    margin-top: 25px;
+
+    text-shadow:
+        0 0 8px #ff1744;
+}
+
+
+/* =========================================
+   16. ANIMAÇÃO DO CORAÇÃO
+========================================= */
+
+.container.opened .heart-button {
+    animation: heartReveal 2.2s ease-in-out forwards;
+
+    pointer-events: none;
+}
+
+
+@keyframes heartReveal {
+
+    0% {
+        transform: scale(1);
+
+        opacity: 1;
+
+        filter: brightness(1);
+    }
+
+    12% {
+        transform: scale(1.12);
+
+        filter: brightness(1.7);
+    }
+
+    24% {
+        transform: scale(0.96);
+    }
+
+    36% {
+        transform: scale(1.15);
+
+        filter: brightness(2);
+    }
+
+    48% {
+        transform: scale(0.96);
+    }
+
+    62% {
+        transform: scale(1.2);
+
+        filter: brightness(2.2);
+    }
+
+    100% {
+        transform: scale(0.65);
+
+        opacity: 0;
+
+        filter: brightness(2);
+    }
+}
+
+
+/* =========================================
+   17. REVELAÇÃO DA CARTA
+========================================= */
+
+.container.opened .message {
+    animation: letterReveal 1.5s ease 1.5s both;
+
+    pointer-events: auto;
+
+    box-shadow:
+        0 0 15px rgba(255, 0, 55, 0.25),
+        0 0 40px rgba(255, 0, 55, 0.18),
+        0 0 70px rgba(255, 0, 55, 0.10);
+}
+
+
+@keyframes letterReveal {
+
+    0% {
+        opacity: 0;
+
+        transform: translateY(45px) scale(0.92);
+
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================
+   18. ELEMENTOS QUE DESAPARECEM
+========================================= */
+
+.container.opened .subtitle,
+.container.opened .click-hint {
+    display: none;
+}
+
+
+.container.opened .footer {
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   19. ANIMAÇÃO DO TEXTO DE CLIQUE
+========================================= */
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+
+/* =========================================
+   20. RESPONSIVIDADE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 35px 13px;
+    }
+
+    .subtitle {
+        font-size: 1.05rem;
+    }
+
+    .heart-button {
+        width: min(88vw, 320px);
+    }
+
+    .message {
+        padding: 25px 19px;
+
+        margin-top: 15px;
+    }
+
+    .love-quote {
+        line-height: 1.8;
+    }
+
+    .footer {
+        font-size: 0.8rem;
+    }
+
+}
+
+
+/* =========================================
+   21. ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .click-hint {
+        animation: none;
+    }
+
+    .container.opened .heart-button,
+    .container.opened .message {
+        animation: none;
+    }
+
+    .container.opened .heart-button {
+        opacity: 0;
+    }
+
+    .container.opened .message {
+        opacity: 1;
+
+        transform: none;
+
+        filter: none;
+    }
+
+}
